@@ -228,36 +228,36 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 text-slate-900 sm:px-8 sm:py-12">
+    <main className="min-h-screen bg-neutral-950 px-5 py-8 text-neutral-100 sm:px-8 sm:py-12">
       <div className="mx-auto grid w-full max-w-7xl gap-6 lg:grid-cols-[minmax(340px,0.82fr)_minmax(0,1.18fr)] lg:gap-8">
-        <section className="self-center rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+        <section className="self-center rounded-2xl border border-neutral-800 bg-neutral-900 p-8 shadow-xl shadow-black/20 sm:p-10">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-neutral-400">
             PDF to Word
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">
             Keep your PDF layout
           </h1>
-          <p className="mt-3 leading-7 text-slate-600">
+          <p className="mt-3 leading-7 text-neutral-400">
             Convert a digital PDF into a Word document with text and images
             positioned on the page.
           </p>
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
             <label
-              className="block rounded-xl border-2 border-dashed border-slate-300 p-6 transition-colors hover:border-blue-500"
+              className="block rounded-xl border-2 border-dashed border-neutral-700 p-6 transition-colors hover:border-neutral-500"
               htmlFor="pdf-file"
             >
               <span className="mb-2 block font-medium">Choose a PDF file</span>
               <input
                 accept="application/pdf,.pdf"
-                className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
+                className="block w-full text-sm text-neutral-300 file:mr-4 file:rounded-lg file:border-0 file:bg-neutral-800 file:px-4 file:py-2 file:font-semibold file:text-neutral-100 hover:file:bg-neutral-700"
                 disabled={isConverting}
                 id="pdf-file"
                 name="file"
                 onChange={handleFileChange}
                 type="file"
               />
-              <span className="mt-3 block break-all text-sm text-slate-500">
+              <span className="mt-3 block break-all text-sm text-neutral-500">
                 {file
                   ? file.name
                   : "Only PDFs with selectable text are supported."}
@@ -265,13 +265,13 @@ export default function Home() {
             </label>
 
             {error && (
-              <p className="text-sm text-red-700" role="alert">
+              <p className="text-sm text-neutral-200" role="alert">
                 {error}
               </p>
             )}
 
             <button
-              className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="w-full rounded-lg bg-neutral-100 px-5 py-3 font-semibold text-neutral-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-neutral-700 disabled:text-neutral-400"
               disabled={!file || isConverting}
               type="submit"
             >
@@ -281,7 +281,7 @@ export default function Home() {
 
           {docxPreview && downloadFileName && (
             <button
-              className="mt-4 w-full rounded-lg border border-blue-700 px-5 py-3 font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+              className="mt-4 w-full rounded-lg border border-neutral-600 px-5 py-3 font-semibold text-neutral-100 transition-colors hover:bg-neutral-800"
               onClick={handleDownload}
               type="button"
             >
@@ -292,34 +292,34 @@ export default function Home() {
 
         <section
           aria-label="Word document preview"
-          className="flex min-h-[560px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:min-h-[680px]"
+          className="flex min-h-[560px] flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-xl shadow-black/20 lg:min-h-[680px]"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4">
+          <div className="flex items-center justify-between gap-4 border-b border-neutral-800 px-5 py-4">
             <div className="min-w-0">
               <h2 className="font-semibold">Word preview</h2>
-              <p className="mt-1 truncate text-sm text-slate-500">
+              <p className="mt-1 truncate text-sm text-neutral-500">
                 {docxPreview
                   ? file?.name.replace(/\.pdf$/i, ".docx")
                   : "Convert a PDF to preview the Word document"}
               </p>
             </div>
             {docxPreview && (
-              <span className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+              <span className="shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-medium text-neutral-300">
                 DOCX
               </span>
             )}
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto bg-slate-100 p-4">
+          <div className="min-h-0 flex-1 overflow-auto bg-neutral-950 p-4">
             {docxPreview ? (
               <>
                 {isPreviewing && (
-                  <p className="mb-3 text-center text-sm text-slate-500">
+                  <p className="mb-3 text-center text-sm text-neutral-400">
                     Preparing Word preview...
                   </p>
                 )}
                 {previewError && (
-                  <p className="mb-3 text-center text-sm text-red-700" role="alert">
+                  <p className="mb-3 text-center text-sm text-neutral-200" role="alert">
                     {previewError}
                   </p>
                 )}
@@ -330,10 +330,10 @@ export default function Home() {
                 />
               </>
             ) : (
-              <div className="flex min-h-[500px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-white px-6 text-center">
+              <div className="flex min-h-[500px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-neutral-700 bg-neutral-900 px-6 text-center">
                 <svg
                   aria-hidden="true"
-                  className="mb-4 h-12 w-12 text-slate-300"
+                  className="mb-4 h-12 w-12 text-neutral-600"
                   fill="none"
                   viewBox="0 0 48 48"
                 >
@@ -352,10 +352,10 @@ export default function Home() {
                     strokeWidth="2"
                   />
                 </svg>
-                <p className="font-medium text-slate-700">
+                <p className="font-medium text-neutral-200">
                   {isPreviewing ? "Converting your PDF" : "No Word preview yet"}
                 </p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-neutral-500">
                   {isPreviewing
                     ? "The converted document will appear here."
                     : file
